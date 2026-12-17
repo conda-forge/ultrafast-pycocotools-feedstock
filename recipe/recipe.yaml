@@ -13,7 +13,7 @@ source:
   sha256: 788d00a3081fd03829a1d0330dee709a1729593e3c3557f69cf389b17bead41d
 
 build:
-  number: 0
+  number: 1
   script:
     env:
       # Build exactly the dependency versions in the sdist's Cargo.lock.
