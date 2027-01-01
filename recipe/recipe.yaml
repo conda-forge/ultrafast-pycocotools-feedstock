@@ -2,7 +2,7 @@ schema_version: 1
 
 context:
   name: ultrafast-pycocotools
-  version: "0.1.20"
+  version: "0.1.21"
 
 package:
   name: ${{ name }}
@@ -10,15 +10,10 @@ package:
 
 source:
   url: https://pypi.org/packages/source/u/ultrafast-pycocotools/ultrafast_pycocotools-${{ version }}.tar.gz
-  sha256: 788d00a3081fd03829a1d0330dee709a1729593e3c3557f69cf389b17bead41d
-  # Temporary backport of developer0hye/ultrafast-pycocotools#47 for 3.15t.
-  # Remove when the first upstream release with free-threading lands.
-  patches:
-    - if: is_freethreading
-      then: python315t.patch
+  sha256: e0608ef3d83b7984715e93f9b7c438384601f01c1dd0e7e3495ea030a75c1842
 
 build:
-  number: 2
+  number: 0
   script:
     env:
       # Build exactly the dependency versions in Cargo.lock.
