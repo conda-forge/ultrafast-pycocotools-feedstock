@@ -11,12 +11,17 @@ package:
 source:
   url: https://pypi.org/packages/source/u/ultrafast-pycocotools/ultrafast_pycocotools-${{ version }}.tar.gz
   sha256: 788d00a3081fd03829a1d0330dee709a1729593e3c3557f69cf389b17bead41d
+  # Temporary backport of developer0hye/ultrafast-pycocotools#47 for 3.15t.
+  # Remove when the first upstream release with free-threading lands.
+  patches:
+    - if: is_freethreading
+      then: python315t.patch
 
 build:
-  number: 1
+  number: 2
   script:
     env:
-      # Build exactly the dependency versions in the sdist's Cargo.lock.
+      # Build exactly the dependency versions in Cargo.lock.
       MATURIN_PEP517_ARGS: --locked
     content:
       - ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
@@ -51,7 +56,7 @@ tests:
         - ultrafast_pycocotools.mask
       pip_check: true
   - script:
-      - python -c "import ultrafast_pycocotools; print(ultrafast_pycocotools.__version__)"
+      - python -c "import sys, sysconfig, ultrafast_pycocotools; print(ultrafast_pycocotools.__version__); assert not sysconfig.get_config_var('Py_GIL_DISABLED') or not sys._is_gil_enabled()"
 
 about:
   summary: A bit-exact, fast, memory-stable drop-in replacement for pycocotools
@@ -67,5 +72,6 @@ about:
   repository: https://github.com/developer0hye/ultrafast-pycocotools
 
 extra:
+  feedstock-name: ultrafast-pycocotools
   recipe-maintainers:
     - developer0hye
